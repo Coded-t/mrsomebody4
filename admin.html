@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard - ResultPro</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <header>
+        <nav>
+            <div class="logo">ResultPro</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="#dashboard">Dashboard</a></li>
+                <li><a href="#questions">Questions</a></li>
+                <li><a href="#results">Results</a></li>
+                <li><a href="#" id="logout">Logout</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <section id="dashboard" class="dashboard">
+        <div class="container">
+            <h1>Admin Dashboard</h1>
+            <div class="dashboard-grid">
+                <div class="dashboard-card">
+                    <h3>Display Results</h3>
+                    <p>View and manage student results</p>
+                    <button class="btn" onclick="showResults()">Display Results</button>
+                </div>
+                <div class="dashboard-card">
+                    <h3>Analytics Dashboard</h3>
+                    <p>View performance analytics and charts</p>
+                    <button class="btn" onclick="showAnalytics()">View Analytics</button>
+                </div>
+                <div class="dashboard-card">
+                    <h3>Reports</h3>
+                    <p>Generate detailed reports</p>
+                    <button class="btn" onclick="showReports()">Generate Reports</button>
+                </div>
+                <div class="dashboard-card">
+                    <h3>Student Management</h3>
+                    <p>Manage student accounts and profiles</p>
+                    <button class="btn" onclick="showStudents()">Manage Students</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="analytics-section" class="analytics" style="display: none;">
+        <div class="container">
+            <h2>Analytics Dashboard</h2>
+            <div class="analytics-grid">
+                <div class="analytics-card">
+                    <h3>Performance Overview</h3>
+                    <canvas id="performanceChart"></canvas>
+                </div>
+                <div class="analytics-card">
+                    <h3>Grade Distribution</h3>
+                    <canvas id="gradeChart"></canvas>
+                </div>
+                <div class="analytics-card">
+                    <h3>Subject-wise Performance</h3>
+                    <canvas id="subjectChart"></canvas>
+                </div>
+                <div class="analytics-card">
+                    <h3>Trends</h3>
+                    <canvas id="trendChart"></canvas>
+                </div>
+            </div>
+            <button class="btn btn-secondary" onclick="hideAnalytics()">Back to Dashboard</button>
+        </div>
+    </section>
+
+    <section id="reports-section" class="reports" style="display: none;">
+        <div class="container">
+            <h2>Reports</h2>
+            <div class="reports-grid">
+                <div class="report-card">
+                    <h3>Class Report</h3>
+                    <p>Generate comprehensive class performance report</p>
+                    <button class="btn" onclick="generateClassReport()">Generate</button>
+                </div>
+                <div class="report-card">
+                    <h3>Individual Student Report</h3>
+                    <p>Detailed report for specific student</p>
+                    <button class="btn" onclick="generateStudentReport()">Generate</button>
+                </div>
+                <div class="report-card">
+                    <h3>Subject Report</h3>
+                    <p>Performance analysis by subject</p>
+                    <button class="btn" onclick="generateSubjectReport()">Generate</button>
+                </div>
+                <div class="report-card">
+                    <h3>Custom Report</h3>
+                    <p>Create custom reports with filters</p>
+                    <button class="btn" onclick="generateCustomReport()">Generate</button>
+                </div>
+            </div>
+            <button class="btn btn-secondary" onclick="hideReports()">Back to Dashboard</button>
+        </div>
+    </section>
+
+    <section id="results-section" class="results" style="display: none;">
+        <div class="container">
+            <h2>Student Results</h2>
+            <div id="results-list"></div>
+            <button class="btn btn-secondary" onclick="hideResults()">Back to Dashboard</button>
+        </div>
+    </section>
+
+    <section id="students-section" class="students" style="display: none;">
+        <div class="container">
+            <h2>Student Management</h2>
+            <div id="students-list"></div>
+            <button class="btn btn-secondary" onclick="hideStudents()">Back to Dashboard</button>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 ResultPro. All rights reserved.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="admin.js"></script>
+</body>
+
+</html>
